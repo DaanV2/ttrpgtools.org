@@ -120,7 +120,9 @@
     color: var(--color-tertiary-text);
   }
 
-  .vip {
+  /* .day.vip is needed to outrank `.dark [data-even]` (0,2,0) and `.day:hover` */
+  .day.vip,
+  .day.vip:hover {
     background-color: #ffc61bbb;
     color: var(--white);
     transition: background-color 0.5s ease-in-out;
