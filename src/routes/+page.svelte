@@ -1,13 +1,9 @@
 <script>
-  import { Hr } from 'flowbite-svelte';
-  import SimpleCard from '../lib/components/cards/SimpleCard.svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
+  import SimpleCard from '$lib/components/cards/SimpleCard.svelte';
 </script>
 
 <svelte:head>
-  <title>Homepage</title>
-</svelte:head>
-
-<div class="center-horizontal">
   <title>TTRPG Tools</title>
   <meta property="og:title" content="TTRPG Tools" />
   <meta property="og:description" content="Tools and generators for tabletop RPGs." />
@@ -17,9 +13,11 @@
   <meta name="twitter:title" content="TTRPG tools" />
   <meta name="twitter:description" content="Tools and generators for tabletop RPGs." />
   <meta name="description" content="Tools and generators for tabletop RPGs." />
-  <h1 class="p-5 text-4xl">Choose your adventure</h1>
-  <Hr class="mx-auto my-4 h-1 w-48 rounded-sm md:my-10" />
-  <div class="centered-column">
+</svelte:head>
+
+<div class="page">
+  <PageHeader title="Choose your adventure" />
+  <div class="card-stack">
     <SimpleCard href="/calendar" title="Calendar" />
     <SimpleCard href="/tools" title="Tools" />
     <SimpleCard href="/generators" title="Generators" />

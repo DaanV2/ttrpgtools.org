@@ -2,10 +2,10 @@
   import { Classes, type ClassType } from '$lib/content/classes';
   import type { SchoolType, Spell as SpellType } from '$lib/content/spell';
   import { Schools } from '$lib/content/spell';
+  import PageHeader from '$lib/components/PageHeader.svelte';
+  import ToggleButton from '$lib/components/buttons/ToggleButton.svelte';
   import Number from '$lib/elements/number.svelte';
-  import { Button, Hr } from 'flowbite-svelte';
   import spell_data from '../../../content/data/spells.json';
-  import ToggleButton from '../../../lib/components/buttons/ToggleButton.svelte';
   import Spell from './spell.svelte';
 
   interface FilterData {
@@ -17,11 +17,11 @@
   let spell_list: SpellType[] = $state([]);
   let spell_max_amount = $state(Math.max(Math.floor(Math.random() * 50), 1));
   let spell_min_amount = $state(1);
-  let filter_data: FilterData = {
+  let filter_data: FilterData = $state({
     schools: {},
     classes: {},
     levels: {}
-  };
+  });
   Schools.forEach((sch) => (filter_data.schools[sch] = true));
   Classes.forEach((cls) => (filter_data.classes[cls] = true));
   Array.from({ length: 10 }, (_, i) => i).forEach((level) => (filter_data.levels[level] = true));
@@ -73,72 +73,89 @@
   }
 </script>
 
-<div class="flex flex-col">
-  <div class="flex w-full flex-col items-center justify-center">
-    <div class="w-3/5 p-2">
-      <h2 class="p-5 text-4xl">Spellbook</h2>
-      <Hr class="mx-auto my-4 h-1 w-48 rounded-sm md:my-10" />
-      <section class="w-full">
-        <h4>School</h4>
-        <div class="flex flex-wrap content-evenly">
-          {#each Schools as sch}
-            <ToggleButton
-              text={sch.toLowerCase()}
-              bind:value={
-                () => filter_data.schools[sch] ?? false,
-                (value) => (filter_data.schools[sch] = value)
-              }
-            />
-          {/each}
-        </div>
-        <h4>Classes</h4>
-        <div class="flex flex-wrap content-evenly">
-          {#each Classes as sch}
-            <ToggleButton
-              text={sch.toLowerCase()}
-              bind:value={
-                () => filter_data.classes[sch] ?? false,
-                (value) => (filter_data.classes[sch] = value)
-              }
-            />
-          {/each}
-        </div>
-        <h4>Levels</h4>
-        <div class="flex flex-wrap content-evenly">
+<svelte:head>
+  <title>Spellbooks 5e | TTRPG Tools</title>
+  <meta name="description" content="Generate random spellbooks for D&D 5e (2024)." />
+  <meta property="og:title" content="Spellbooks 5e | TTRPG Tools" />
+  <meta property="og:description" content="Generate random spellbooks for D&D 5e (2024)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ttrpgtools.org/generators/spellbooks-5e/" />
+</svelte:head>
+
+<div class="page max-w-4xl">
+  <PageHeader title="Spellbook" subtitle="Pick the spells to draw from, then generate a book" />
+
+  <section class="panel flex flex-col gap-5 p-4 sm:p-6">
+    <div>
+      <h2 class="section-label">School</h2>
+      <div class="flex flex-wrap gap-2">
+        {#each Schools as sch}
           <ToggleButton
-            text="cantrip"
+            text={sch.toLowerCase()}
             bind:value={
-              () => filter_data.levels[0] ?? false, (value) => (filter_data.levels[0] = value)
+              () => filter_data.schools[sch] ?? false, (value) => (filter_data.schools[sch] = value)
             }
           />
-          {#each [1, 2, 3, 4, 5, 6, 7, 8, 9] as level}
-            <ToggleButton
-              text={level.toString()}
-              bind:value={
-                () => filter_data.levels[level] ?? false,
-                (value) => (filter_data.levels[level] = value)
-              }
-            />
-          {/each}
-        </div>
-        <h4>Amount</h4>
+        {/each}
+      </div>
+    </div>
+    <div>
+      <h2 class="section-label">Classes</h2>
+      <div class="flex flex-wrap gap-2">
+        {#each Classes as sch}
+          <ToggleButton
+            text={sch.toLowerCase()}
+            bind:value={
+              () => filter_data.classes[sch] ?? false, (value) => (filter_data.classes[sch] = value)
+            }
+          />
+        {/each}
+      </div>
+    </div>
+    <div>
+      <h2 class="section-label">Levels</h2>
+      <div class="flex flex-wrap gap-2">
+        <ToggleButton
+          text="cantrip"
+          bind:value={
+            () => filter_data.levels[0] ?? false, (value) => (filter_data.levels[0] = value)
+          }
+        />
+        {#each [1, 2, 3, 4, 5, 6, 7, 8, 9] as level}
+          <ToggleButton
+            text={level.toString()}
+            bind:value={
+              () => filter_data.levels[level] ?? false,
+              (value) => (filter_data.levels[level] = value)
+            }
+          />
+        {/each}
+      </div>
+    </div>
+    <div>
+      <h2 class="section-label">Amount</h2>
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
         <Number text="max" max={25} min={1} bind:value={spell_max_amount} />
         <Number text="min" max={25} min={1} bind:value={spell_min_amount} />
-      </section>
-      <section>
-        <Button class="bg-red-800 hover:bg-red-600" onclick={generate}>Generate</Button>
-      </section>
-      {#if spell_list.length > 0}
-      <section class="my-1">
-        <h2 class="text-left text-xl">Spells</h2>
-        <div class="bg-quaternary shadow-secondary rounded-lg p-3">
-          {#each spell_list as spell}
-            <Spell {spell} />
-          {/each}
-        </div>
-      </section>
-      {/if}
-      <Hr class="mx-auto my-4 h-1 w-48 rounded-sm md:my-10" />
+      </div>
     </div>
-  </div>
+    <div class="border-border border-t pt-5">
+      <button type="button" class="btn btn-accent w-full sm:w-auto" onclick={generate}
+        >Generate</button
+      >
+    </div>
+  </section>
+
+  {#if spell_list.length > 0}
+    <section class="panel p-4 sm:p-6">
+      <h2 class="mb-3 text-xl font-semibold">
+        Spells <span class="text-muted text-base font-normal">({spell_list.length})</span>
+      </h2>
+      <ul class="grid grid-cols-1 gap-x-6 sm:grid-cols-2 md:grid-cols-3">
+        {#each spell_list as spell}
+          <Spell {spell} />
+        {/each}
+      </ul>
+    </section>
+  {/if}
 </div>

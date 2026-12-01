@@ -2,15 +2,30 @@
   let { href = undefined, title = undefined, text = undefined, children = undefined } = $props();
 </script>
 
-<a
+<!-- Without a href this renders as a plain card, so it doesn't look clickable -->
+<svelte:element
+  this={href ? 'a' : 'div'}
   {href}
-  class="bg-tertiary text-tertiary-text border-tertiary hover:bg-tertiary-highlight flex w-full max-w-sm cursor-pointer flex-col rounded-lg border p-4 shadow-md sm:p-6 md:p-8"
+  class="bg-accent text-on-accent flex w-full flex-col gap-2 rounded-xl p-6 shadow-md sm:p-8"
+  class:card-link={href}
 >
   {#if title && title.length > 0}
-    <h5 class="text-tertiary-text mb-2 text-2xl font-bold tracking-tight">{title}</h5>
+    <h5 class="text-2xl font-bold tracking-tight">{title}</h5>
   {/if}
   {#if text && text.length > 0}
-    <p class="text-tertiary-text mb-2 tracking-tight">{text}</p>
+    <p class="opacity-90">{text}</p>
   {/if}
   {@render children?.()}
-</a>
+</svelte:element>
+
+<style>
+  .card-link {
+    transition-property: background-color, box-shadow, transform;
+    transition-duration: 150ms;
+  }
+  .card-link:hover {
+    background-color: var(--color-accent-hover);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+</style>

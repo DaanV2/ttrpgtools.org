@@ -45,7 +45,7 @@
 <!-- Native <dialog> handles focus trapping and closing with Escape -->
 <dialog
   bind:this={dialog}
-  class="bg-quaternary text-quaternary-text m-auto w-[calc(100%-2rem)] {sizes[size]} rounded-lg p-0 shadow-xl backdrop:bg-black/60"
+  class="bg-surface text-text border-border m-auto border w-[calc(100%-2rem)] {sizes[size]} rounded-lg p-0 shadow-xl backdrop:bg-black/60"
   aria-labelledby={title ? 'modal-title' : undefined}
   onclose={() => {
     open = false;
@@ -62,7 +62,7 @@
       {/if}
       <button
         type="button"
-        class="hover:bg-quaternary-highlight ml-auto rounded-lg p-1.5 text-sm"
+        class="hover:bg-surface-alt text-muted hover:text-text ml-auto cursor-pointer rounded-lg p-1.5 text-sm"
         aria-label="Close"
         onclick={close}
       >

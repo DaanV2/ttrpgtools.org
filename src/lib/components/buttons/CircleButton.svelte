@@ -25,8 +25,8 @@
   };
 
   const colors = {
-    plus: 'bg-tertiary hover:bg-tertiary-highlight focus-visible:ring-tertiary/50',
-    trash: 'bg-red-600 hover:bg-red-700 focus-visible:ring-red-600/50'
+    plus: 'bg-accent text-on-accent hover:bg-accent-hover focus-visible:ring-accent/50',
+    trash: 'bg-danger text-white hover:bg-danger-hover focus-visible:ring-danger/50'
   };
 </script>
 
@@ -34,7 +34,7 @@
   type="button"
   aria-label={label}
   title={label}
-  class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-white shadow-md transition-colors focus-visible:ring-4 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 {sizes[size]} {colors[icon]} {className}"
+  class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full shadow-md transition-colors focus-visible:ring-4 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 {sizes[size]} {colors[icon]} {className}"
   {...rest}
 >
   {#if icon === 'plus'}

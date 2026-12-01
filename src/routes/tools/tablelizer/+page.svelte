@@ -1,17 +1,7 @@
 <script>
   import { afterNavigate, replaceState } from '$app/navigation';
   import { page } from '$app/state';
-  import {
-    Button,
-    Hr,
-    Table,
-    TableBody,
-    TableBodyCell,
-    TableBodyRow,
-    TableHead,
-    TableHeadCell,
-    Textarea
-  } from 'flowbite-svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
   import { determineDice, determineSectionSize, Dice } from '../../../lib/dices';
 
   const placeHolder = [
@@ -80,7 +70,7 @@
 </script>
 
 <svelte:head>
-  <title>Tablelizer</title>
+  <title>Tablelizer | TTRPG Tools</title>
   <meta property="og:title" content="Tablelizer | TTRPG Tools" />
   <meta
     property="og:description"
@@ -92,45 +82,46 @@
   <meta name="twitter:title" content="Tablelizer | TTRPG Tools" />
 </svelte:head>
 
-<div class="flex w-full flex-col">
-  <div class="flex w-full flex-col items-center justify-center">
-    <h2 class="p-5 text-4xl">Tablelizer</h2>
-    <Hr class="mx-auto my-4 h-1 w-48 rounded-sm md:my-10" />
-    <Textarea
-      divClass="w-full sm:w-3/5"
+<div class="page max-w-3xl">
+  <PageHeader title="Tablelizer" subtitle="One item per line, then roll on the table" />
+
+  <div class="panel flex flex-col gap-3 p-4">
+    <label for="input" class="section-label mb-0">Items</label>
+    <textarea
       id="input"
+      class="field min-h-48 resize-y font-mono"
       rows={10}
       bind:value={text}
       oninput={inputChanged}
       placeholder={placeHolder}
-    >
-      {#snippet footer()}
-        <div class="flex items-center justify-between">
-          <Button disabled={items.length < 2} class="bg-red-800 hover:bg-red-600" onclick={rollDice}
-            >Roll</Button
-          >
-          <p class="bold mx-2 w-full" aria-label="roll">{rolledtext}</p>
-        </div>
-      {/snippet}
-    </Textarea>
+    ></textarea>
+    <div class="flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        class="btn btn-accent"
+        disabled={items.length < 2}
+        onclick={rollDice}>Roll d{dice}</button
+      >
+      <p class="font-semibold" aria-label="roll" aria-live="polite">{rolledtext}</p>
+    </div>
+  </div>
 
-    <Hr class="mx-auto my-4 h-1 w-48 rounded-sm md:my-10" />
-
-    <Table striped hoverable shadow divClass="w-full sm:w-3/5" class="rounded">
-      <TableHead class="bg-tertiary text-tertiary-text">
-        <TableHeadCell>Roll d{dice}</TableHeadCell>
-        <TableHeadCell>Action</TableHeadCell>
-      </TableHead>
-      <TableBody>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col" class="w-28">Roll d{dice}</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
         {#each items as item, index}
-          <TableBodyRow>
-            <TableBodyCell>{rangeText(index, sectionSize)}</TableBodyCell>
-            <TableBodyCell>{item}</TableBodyCell>
-          </TableBodyRow>
+          <tr>
+            <td class="font-mono tabular-nums">{rangeText(index, sectionSize)}</td>
+            <td>{item}</td>
+          </tr>
         {/each}
-      </TableBody>
-    </Table>
-
-    <Hr class="mx-auto my-4 h-1 w-48 rounded-sm md:my-10" />
+      </tbody>
+    </table>
   </div>
 </div>

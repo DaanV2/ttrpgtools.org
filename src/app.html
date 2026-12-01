@@ -4,7 +4,16 @@
 <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%sveltekit.assets%/favicon.png" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+        // Apply the theme before the first paint to avoid a flash of the wrong theme.
+        // The key is shared with ThemeToggle.svelte
+        try {
+            const stored = localStorage.getItem('THEME_PREFERENCE_KEY');
+            const dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('dark', dark);
+        } catch {}
+    </script>
     %sveltekit.head%
 </head>
 
