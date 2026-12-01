@@ -1,7 +1,6 @@
 <script>
-  import { afterNavigate, replaceState } from '$app/navigation';
-  import { page } from '$app/state';
   import PageHeader from '$lib/components/PageHeader.svelte';
+  import { fromBase64, syncQueryParam, toBase64 } from '$lib/storage/query.svelte';
   import { determineDice, determineSectionSize, Dice } from '../../../lib/dices';
 
   const placeHolder = [
@@ -21,15 +20,14 @@
   let dice = $derived(determineDice(items.length));
   let sectionSize = $derived(determineSectionSize(dice, items.length));
 
-  /**
-   * @param n {string}
-   */
-  function inputChanged() {
-    //Base64 encode
-    const q = btoa(text);
-    page.url.searchParams.set('items', q);
-    replaceState(page.url, page.state);
-  }
+  // Plain text instead of JSON, so links made before the shared helper keep working
+  syncQueryParam('items', {
+    get: () => text,
+    set: (value) => (text = value),
+    isEmpty: (value) => value === '',
+    encode: toBase64,
+    decode: fromBase64
+  });
 
   /**
    *
@@ -50,16 +48,6 @@
 
     return `${start}-${end}`;
   }
-
-  afterNavigate(() => {
-    const q = page.url.searchParams.get('items');
-    if (typeof q !== 'string') {
-      return;
-    }
-    //Base64 decode
-    text = atob(q);
-    inputChanged();
-  });
 
   function rollDice() {
     const v = Dice.roll(dice);
@@ -92,7 +80,6 @@
       class="field min-h-48 resize-y font-mono"
       rows={10}
       bind:value={text}
-      oninput={inputChanged}
       placeholder={placeHolder}
     ></textarea>
     <div class="flex flex-wrap items-center gap-3">

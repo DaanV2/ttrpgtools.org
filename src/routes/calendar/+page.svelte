@@ -4,7 +4,7 @@
   import PageHeader from '$lib/components/PageHeader.svelte';
   import { months } from '../../lib/calendar/month-functionts';
 
-  let day_indexes: number[] = $state([]);
+  let day_indexes: number[] = $derived([]);
   const days_in_week = 7;
   const days_in_month = days_in_week * 4;
 
@@ -44,7 +44,7 @@
   />
 
   <div class="flex w-full flex-col gap-6">
-    {#each months as month, i}
+    {#each months as month, i (month)}
       <Month name={`${i + 1}. ${month}`} start_day_index={i * days_in_month} />
     {/each}
   </div>

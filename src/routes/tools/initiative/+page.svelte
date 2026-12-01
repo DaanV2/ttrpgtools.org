@@ -2,6 +2,7 @@
     import PageHeader from "$lib/components/PageHeader.svelte";
     import CircleButton from "$lib/components/buttons/CircleButton.svelte";
     import { PersistedState } from "$lib/storage/persisted.svelte";
+    import { syncQueryParam } from "$lib/storage/query.svelte";
 
     interface Entity {
         id: string
@@ -15,10 +16,23 @@
 
     const entities = new PersistedState<Entity[]>('initiative-current', []);
 
-    // Drop malformed entries and fill in fields missing from older saved entries
-    entities.current = entities.current
-        .filter((e) => e?.name !== undefined && e?.hp !== undefined)
-        .map((e) => ({ ...e, id: e.id ?? crypto.randomUUID(), initiative: e.initiative ?? 0 }));
+    // Drop malformed entries and fill in fields missing from older saved entries or hand-edited URLs
+    function normalize(list: Entity[]): Entity[] {
+        return list
+            .filter((e) => e?.name !== undefined && e?.hp !== undefined)
+            .map((e) => ({ ...e, id: e.id ?? crypto.randomUUID(), initiative: e.initiative ?? 0 }));
+    }
+
+    entities.current = normalize(entities.current);
+
+    // Mirrored into the URL so an encounter can be shared by link, a valid link takes precedence over localStorage
+    syncQueryParam("entities", {
+        get: () => entities.current,
+        set: (list) => {
+            if (Array.isArray(list)) entities.current = normalize(list);
+        },
+        isEmpty: (list) => list.length === 0
+    });
 
     // Highest initiative first, ties keep the order they were added in
     const sorted = $derived([...entities.current].sort((a, b) => b.initiative - a.initiative));
