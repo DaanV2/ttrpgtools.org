@@ -5,6 +5,7 @@
     interface Entity {
         id: string
         name: string
+        initiative: number
         hp: {
             value: number,
             max: number,
@@ -13,13 +14,35 @@
 
     const entities = new PersistedState<Entity[]>('initiative-current', []);
 
-    // Drop malformed entries and give older saved entries an id
+    // Drop malformed entries and fill in fields missing from older saved entries
     entities.current = entities.current
         .filter((e) => e?.name !== undefined && e?.hp !== undefined)
-        .map((e) => ({ ...e, id: e.id ?? crypto.randomUUID() }));
+        .map((e) => ({ ...e, id: e.id ?? crypto.randomUUID(), initiative: e.initiative ?? 0 }));
+
+    // Highest initiative first, ties keep the order they were added in
+    const sorted = $derived([...entities.current].sort((a, b) => b.initiative - a.initiative));
+
+    const turn = new PersistedState<{ activeId: string | null; round: number }>('initiative-turn', {
+        activeId: null,
+        round: 1
+    });
+
+    function nextTurn() {
+        if (sorted.length === 0) return;
+
+        const index = sorted.findIndex((e) => e.id === turn.current.activeId);
+        if (index === -1) {
+            turn.current.activeId = sorted[0].id;
+        } else if (index === sorted.length - 1) {
+            turn.current.activeId = sorted[0].id;
+            turn.current.round++;
+        } else {
+            turn.current.activeId = sorted[index + 1].id;
+        }
+    }
 
     function addEntity() {
-        entities.current.push({ id: crypto.randomUUID(), name: "", hp: { value: 10, max: 10 } });
+        entities.current.push({ id: crypto.randomUUID(), name: "", initiative: 0, hp: { value: 10, max: 10 } });
     }
 
     function removeEntity(id: string) {
@@ -58,6 +81,20 @@
         }
     }
 
+    // Only applied on commit, so the card doesn't jump to a new spot while typing
+    function setInitiative(e: Entity, input: HTMLInputElement) {
+        if (!Number.isNaN(input.valueAsNumber)) {
+            e.initiative = input.valueAsNumber;
+        }
+        input.value = String(e.initiative);
+    }
+
+    function healthClass(e: Entity) {
+        if (e.hp.value <= 0) return "bg-red-900";
+        if (e.hp.value <= e.hp.max / 2) return "bg-amber-700";
+        return "bg-secondary";
+    }
+
     function clamp(value: number, min: number, max: number) {
         return Math.min(max, Math.max(min, value));
     }
@@ -76,9 +113,43 @@
         <CircleButton icon="plus" label="Add character" onclick={addEntity} />
     </div>
 
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {#each entities.current as e (e.id)}
-            <div class="bg-secondary flex items-center gap-3 rounded-lg p-3 text-white shadow-md">
+    <div class="flex flex-wrap items-center gap-3">
+        <button
+            type="button"
+            class="bg-tertiary hover:bg-tertiary-highlight cursor-pointer rounded-lg px-5 py-2.5 text-sm font-medium text-white shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={sorted.length === 0}
+            onclick={nextTurn}
+        >{turn.current.activeId === null ? "Start combat" : "Next turn"}</button>
+        {#if turn.current.activeId !== null}
+            <span class="text-lg font-semibold">Round {turn.current.round}</span>
+            <button type="button" class="cursor-pointer text-sm underline opacity-70 hover:opacity-100" onclick={() => turn.reset()}>Reset</button>
+        {/if}
+    </div>
+
+    <!-- Zigzag: the second column is shifted down half a card, the padding makes room for the shifted last card -->
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:pb-16 md:[&>*:nth-child(even)]:translate-y-1/2">
+        {#each sorted as e (e.id)}
+            {@const active = e.id === turn.current.activeId}
+            <!-- The golden bars and glow mark whose turn it is -->
+            <div
+                class="{healthClass(e)} flex items-center gap-3 rounded-lg border-x-[6px] p-3 text-white transition-[color,background-color,box-shadow]"
+                class:border-transparent={!active}
+                class:shadow-md={!active}
+                class:border-amber-800={active}
+                class:shadow-[0_0_18px_4px_rgba(251,191,36,0.55)]={active}
+                aria-current={active ? "true" : undefined}
+            >
+                <div class="flex flex-col items-center self-start">
+                    <input
+                        type="number"
+                        value={e.initiative}
+                        aria-label="Initiative of {e.name || 'character'}"
+                        class="{hpInputClass} py-1 text-xl font-bold"
+                        onfocus={(ev) => ev.currentTarget.select()}
+                        onchange={(ev) => setInitiative(e, ev.currentTarget)}
+                    />
+                    <span class="text-[10px] tracking-wide text-white/60 uppercase">Init</span>
+                </div>
                 <div class="flex min-w-0 flex-1 flex-col">
                     <input
                         type="text"
