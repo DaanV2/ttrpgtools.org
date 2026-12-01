@@ -11,7 +11,7 @@
     content="Generate spellbooks and other resources for tabletop RPGs."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ttrpgtools.org/generators/" />
+  <meta property="og:url" content="https://www.ttrpgtools.org/generators/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Generators | TTRPG Tools" />
   <meta

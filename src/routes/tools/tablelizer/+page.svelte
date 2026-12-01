@@ -65,7 +65,7 @@
     content="Turn any list of items into a rollable table for your RPG sessions."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ttrpgtools.org/tools/tablelizer/" />
+  <meta property="og:url" content="https://www.ttrpgtools.org/tools/tablelizer/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tablelizer | TTRPG Tools" />
 </svelte:head>

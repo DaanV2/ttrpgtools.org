@@ -33,7 +33,7 @@
   <meta name="description" content="A 13 month calendar" />
   <meta property="og:description" content="A 13 month calendar" />
   <meta property="og:title" content="Calendar" />
-  <meta property="og:url" content="https://ttrpgtools.org/calendar/" />
+  <meta property="og:url" content="https://www.ttrpgtools.org/calendar/" />
   <meta property="og:type" content="website" />
 </svelte:head>
 

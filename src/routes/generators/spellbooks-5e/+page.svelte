@@ -79,7 +79,7 @@
   <meta property="og:title" content="Spellbooks 5e | TTRPG Tools" />
   <meta property="og:description" content="Generate random spellbooks for D&D 5e (2024)." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ttrpgtools.org/generators/spellbooks-5e/" />
+  <meta property="og:url" content="https://www.ttrpgtools.org/generators/spellbooks-5e/" />
 </svelte:head>
 
 <div class="page max-w-4xl">

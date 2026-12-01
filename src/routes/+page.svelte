@@ -8,7 +8,7 @@
   <meta property="og:title" content="TTRPG Tools" />
   <meta property="og:description" content="Tools and generators for tabletop RPGs." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ttrpgtools.org/" />
+  <meta property="og:url" content="https://www.ttrpgtools.org/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TTRPG tools" />
   <meta name="twitter:description" content="Tools and generators for tabletop RPGs." />

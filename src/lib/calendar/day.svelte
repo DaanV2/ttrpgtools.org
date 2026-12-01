@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { Popover } from 'flowbite-svelte';
+  import { CheckOutline, LinkOutline } from 'flowbite-svelte-icons';
   import { slide } from 'svelte/transition';
   import { allMoonsAt } from './day-functions';
 
@@ -36,6 +37,15 @@
       window.history.pushState({}, '', url);
       highlight_day = true;
     }
+  }
+
+  let copied = $state(false);
+
+  async function copyShareLink() {
+    // The day page carries a preview image of this day, unlike the query parameter link
+    await navigator.clipboard.writeText(`${window.location.origin}/calendar/day/${day_of_year}/`);
+    copied = true;
+    setTimeout(() => (copied = false), 1500);
   }
 
   function onkeyboard(e: KeyboardEvent) {
@@ -82,6 +92,19 @@
       <li>{day_of_year}th day of the year</li>
       <li>month: {month_name.slice(3).trim()}</li>
     </ul>
+    <button
+      type="button"
+      class="text-accent-text inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md hover:bg-black/10 dark:hover:bg-white/10"
+      title={copied ? 'Link copied' : 'Copy link to this day'}
+      aria-label={copied ? 'Link copied' : 'Copy link to this day'}
+      onclick={copyShareLink}
+    >
+      {#if copied}
+        <CheckOutline class="h-5 w-5" aria-hidden="true" />
+      {:else}
+        <LinkOutline class="h-5 w-5" aria-hidden="true" />
+      {/if}
+    </button>
   </div>
 </Popover>
 
