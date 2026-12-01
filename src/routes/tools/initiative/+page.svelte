@@ -1,4 +1,5 @@
 <script lang="ts">
+    import PageHeader from "$lib/components/PageHeader.svelte";
     import CircleButton from "$lib/components/buttons/CircleButton.svelte";
     import { PersistedState } from "$lib/storage/persisted.svelte";
 
@@ -91,8 +92,8 @@
 
     function healthClass(e: Entity) {
         if (e.hp.value <= 0) return "bg-red-900";
-        if (e.hp.value <= e.hp.max / 2) return "bg-amber-700";
-        return "bg-secondary";
+        if (e.hp.value <= e.hp.max / 2) return "bg-yellow-700";
+        return "bg-neutral";
     }
 
     function clamp(value: number, min: number, max: number) {
@@ -100,34 +101,38 @@
     }
 
     const hpInputClass =
-        "hover:bg-black/30 focus:border-tertiary w-[5ch] cursor-text [appearance:textfield] rounded-md border-0 border-b-2 border-transparent bg-black/20 px-1 py-0.5 text-center text-sm text-inherit focus:ring-0 focus:outline-hidden [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
+        "hover:bg-black/30 focus:border-white w-[5ch] cursor-text [appearance:textfield] rounded-md border-0 border-b-2 border-transparent bg-black/20 px-1 py-0.5 text-center text-sm text-inherit focus:ring-0 focus:outline-hidden [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
 </script>
 
 <svelte:head>
-    <title>Initative tracker</title>
+    <title>Initiative tracker | TTRPG Tools</title>
 </svelte:head>
 
-<div class="mx-auto flex w-full max-w-4xl flex-col gap-4 p-4">
-    <div class="flex items-center justify-between">
-        <h1 class="text-4xl">Initiative</h1>
-        <CircleButton icon="plus" label="Add character" onclick={addEntity} />
-    </div>
+<div class="page max-w-4xl">
+    <PageHeader title="Initiative" subtitle="Keep track of the battle" />
 
-    <div class="flex flex-wrap items-center gap-3">
+    <div class="flex w-full flex-wrap items-center gap-3">
         <button
             type="button"
-            class="bg-tertiary hover:bg-tertiary-highlight cursor-pointer rounded-lg px-5 py-2.5 text-sm font-medium text-white shadow-md disabled:cursor-not-allowed disabled:opacity-50"
+            class="btn btn-accent"
             disabled={sorted.length === 0}
             onclick={nextTurn}
         >{turn.current.activeId === null ? "Start combat" : "Next turn"}</button>
         {#if turn.current.activeId !== null}
             <span class="text-lg font-semibold">Round {turn.current.round}</span>
-            <button type="button" class="cursor-pointer text-sm underline opacity-70 hover:opacity-100" onclick={() => turn.reset()}>Reset</button>
+            <button type="button" class="text-muted hover:text-text cursor-pointer text-sm underline" onclick={() => turn.reset()}>Reset</button>
         {/if}
+        <CircleButton icon="plus" label="Add character" class="ml-auto" onclick={addEntity} />
     </div>
 
+    {#if sorted.length === 0}
+        <div class="border-border text-muted w-full rounded-lg border-2 border-dashed p-8 text-center">
+            No characters yet. Add one with the <span class="font-semibold">+</span> button.
+        </div>
+    {/if}
+
     <!-- Zigzag: the second column is shifted down half a card, the padding makes room for the shifted last card -->
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:pb-16 md:[&>*:nth-child(even)]:translate-y-1/2">
+    <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2 md:pb-16 md:[&>*:nth-child(even)]:translate-y-1/2">
         {#each sorted as e (e.id)}
             {@const active = e.id === turn.current.activeId}
             <!-- The golden bars and glow mark whose turn it is -->
@@ -156,7 +161,7 @@
                         bind:value={e.name}
                         placeholder="Character name"
                         aria-label="Character name"
-                        class="hover:border-secondary-highlight focus:border-tertiary w-full rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 py-1 text-lg font-semibold text-inherit placeholder:text-white/50 focus:ring-0 focus:outline-hidden"
+                        class="hover:border-white/40 focus:border-white w-full rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 py-1 text-lg font-semibold text-inherit placeholder:text-white/50 focus:ring-0 focus:outline-hidden"
                     />
                     <!-- Heal/damage controls show while hovering or focusing the HP section, and always on touch screens -->
                     <div class="group">
@@ -194,17 +199,17 @@
                                 bind:value={amounts[e.id]}
                                 placeholder="0"
                                 aria-label="Heal or damage amount for {e.name || 'character'}"
-                                class="focus:border-tertiary w-16 rounded-md border-0 border-b-2 border-transparent bg-black/20 px-2 py-1 text-sm text-inherit placeholder:text-white/40 focus:ring-0 focus:outline-hidden"
+                                class="focus:border-white w-16 rounded-md border-0 border-b-2 border-transparent bg-black/20 px-2 py-1 text-sm text-inherit placeholder:text-white/40 focus:ring-0 focus:outline-hidden"
                             />
                             <button
                                 type="button"
-                                class="cursor-pointer rounded-md bg-green-600 px-2.5 py-1 text-sm font-medium hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                class="btn btn-sm btn-success"
                                 disabled={!amounts[e.id]}
                                 onclick={() => changeHp(e, 1)}
                             >Heal</button>
                             <button
                                 type="button"
-                                class="cursor-pointer rounded-md bg-red-600 px-2.5 py-1 text-sm font-medium hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                class="btn btn-sm btn-danger"
                                 disabled={!amounts[e.id]}
                                 onclick={() => changeHp(e, -1)}
                             >Damage</button>

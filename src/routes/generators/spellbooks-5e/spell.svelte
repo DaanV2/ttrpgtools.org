@@ -5,11 +5,15 @@
   let { spell: item } = $props();
 </script>
 
-<div transition:fade class="hover:bg-quaternary-highlight transition-colors">
+<li transition:fade class="border-border border-b py-1.5">
   <a
     href={item.link}
-    class="text-wrap text-left text-primary"
+    class="hover:text-accent-text flex items-baseline justify-between gap-2 hover:underline"
     title="{item.level === 0 ? 'Cantrip' : `Level ${item.level}`} {item.school} for {item.classes}"
-    >{item.spell}</a
   >
-</div>
+    <span>{item.spell}</span>
+    <span class="text-muted shrink-0 text-xs tabular-nums"
+      >{item.level === 0 ? 'cantrip' : `lvl ${item.level}`}</span
+    >
+  </a>
+</li>

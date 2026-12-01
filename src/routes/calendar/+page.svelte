@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import Month from '$lib/calendar/month.svelte';
-  import { Hr } from 'flowbite-svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
   import { months } from '../../lib/calendar/month-functionts';
 
   let day_indexes: number[] = $state([]);
@@ -29,20 +29,21 @@
 </script>
 
 <svelte:head>
-  <title>Calendar</title>
-  <description>A 13 month calendar</description>
-  <meta name="description" property="og:description" content="A 13 month calendar" />
-  <meta name="type" property="og:type" content="website" />
+  <title>Calendar | TTRPG Tools</title>
+  <meta name="description" content="A 13 month calendar" />
+  <meta property="og:description" content="A 13 month calendar" />
   <meta property="og:title" content="Calendar" />
   <meta property="og:url" content="https://ttrpgtools.org/calendar/" />
   <meta property="og:type" content="website" />
 </svelte:head>
 
-<div class="center-horizontal">
-  <h1 class="p-5 text-4xl">Calendar</h1>
-  <Hr class="mx-auto my-4 h-1 w-48 rounded-sm md:my-10" />
+<div class="page max-w-5xl">
+  <PageHeader
+    title="Calendar"
+    subtitle="13 months of 28 days. Click a day to highlight it; the link can be shared."
+  />
 
-  <div class="flex w-full flex-col items-center">
+  <div class="flex w-full flex-col gap-6">
     {#each months as month, i}
       <Month name={`${i + 1}. ${month}`} start_day_index={i * days_in_month} />
     {/each}

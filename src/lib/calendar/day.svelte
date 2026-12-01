@@ -48,7 +48,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-  class="day sm flex aspect-auto min-h-[90px] w-full flex-col p-2 shadow-2xs hover:shadow-md hover:cursor-pointer"
+  class="day flex min-h-16 w-full cursor-pointer flex-col rounded-md p-1.5 sm:min-h-[90px] sm:p-2"
   class:vip={highlight_day}
   data-even={day_of_month % 2 === 0 ? 'true' : 'false'}
   id={`day_${day_of_year}`}
@@ -66,7 +66,7 @@
 <Popover
   transition={slide}
   transitionParams={{ duration: 200 }}
-  class="w-64 bg-white text-sm font-light text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400"
+  class="border-border bg-surface text-muted dark:border-border dark:bg-surface dark:text-muted w-64 text-sm"
 >
   <div class="p-3">
     <div class="flex flex-row items-end gap-2 py-2">
@@ -74,7 +74,7 @@
       <div class="mb-2 flex items-center justify-between text-3xl">{moon2}</div>
       <div class="mb-2 flex items-center justify-between text-2xl">{moon3}</div>
     </div>
-    <h2 class="text-base leading-none font-semibold text-gray-900 dark:text-white">
+    <h2 class="text-text text-base leading-none font-semibold">
       {day_name}
     </h2>
     <ul class="mb-4 py-2 text-sm font-light">
@@ -90,17 +90,12 @@
     font-size: small;
   }
 
+  /* Checkerboard, the tokens already switch between light and dark mode */
   [data-even='true'] {
-    background-color: var(--color-gray-100);
-  }
-  :global(.dark) [data-even='true'] {
-    background-color: var(--color-gray-800);
+    background-color: var(--color-surface-alt);
   }
   [data-even='false'] {
-    background-color: var(--color-white);
-  }
-  :global(.dark) [data-even='false'] {
-    background-color: var(--color-gray-700);
+    background-color: var(--color-page);
   }
 
   @media (max-width: 1000px) {
@@ -115,16 +110,20 @@
     }
   }
 
-  .day:hover {
-    background-color: var(--color-tertiary-highlight);
-    color: var(--color-tertiary-text);
+  .day {
+    transition: background-color 150ms ease-in-out;
   }
 
-  /* .day.vip is needed to outrank `.dark [data-even]` (0,2,0) and `.day:hover` */
+  .day:hover {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* .day.vip is needed to outrank `[data-even]` and `.day:hover` */
   .day.vip,
   .day.vip:hover {
-    background-color: #ffc61bbb;
-    color: var(--white);
-    transition: background-color 0.5s ease-in-out;
+    background-color: var(--color-highlight);
+    color: var(--color-on-highlight);
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--color-highlight) 60%, black);
   }
 </style>
