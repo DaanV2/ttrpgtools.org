@@ -24,5 +24,10 @@
       title="Tablelizer"
       text="Turn any list of items into a rollable table"
     />
+    <SimpleCard
+      href="/tools/initiative"
+      title="Initiative"
+      text="Keep track of the battle"
+    />
   </div>
 </div>

@@ -57,7 +57,7 @@
             Social Media
           </h2>
           <FooterLinkGroup>
-            <FooterLink liClass="mb-4" href="https://github.com/DaanV2/ttrpg.tech"
+            <FooterLink classes="mb-4" href="https://github.com/DaanV2/ttrpg.tech"
               >GitHub</FooterLink
             >
           </FooterLinkGroup>
@@ -65,7 +65,7 @@
         <div>
           <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Legal</h2>
           <FooterLinkGroup>
-            <FooterLink liClass="mb-4" href="/about">About</FooterLink>
+            <FooterLink classes="mb-4" href="/about">About</FooterLink>
           </FooterLinkGroup>
         </div>
       </div>
